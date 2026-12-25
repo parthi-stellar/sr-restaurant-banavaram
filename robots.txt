@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://parthi-stellar.github.io/sr-restaurant-banavaram/sitemap.xml
