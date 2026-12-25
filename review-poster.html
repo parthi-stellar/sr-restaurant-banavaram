@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SR Restaurant Banavaram — Printable Google Review Poster (A5 / A4)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@500;700&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+  <style id="page-size-style">
+    @page {
+      size: A5 portrait;
+      margin: 0;
+    }
+  </style>
+  <style>
+    :root {
+      --primary: #9a2b1c;
+      --primary-dark: #6f1a10;
+      --gold: #d98a1c;
+      --cream: #fbf6ee;
+      --text: #231a16;
+      --muted: #655249;
+      --border: #e2d1bd;
+      --font: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-tamil: "Noto Sans Tamil", "Nirmala UI", "Latha", sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: #e9dfd2;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 18px;
+      gap: 18px;
+    }
+
+    /* Screen-only control toolbar */
+    .toolbar {
+      width: 100%;
+      max-width: 760px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: 0 8px 24px rgba(35, 26, 22, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .toolbar label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .toolbar input[type="url"] {
+      flex: 1 1 240px;
+      min-height: 38px;
+      padding: 0 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+
+    .size-btn,
+    .action-btn {
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--cream);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .size-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .action-btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      margin-left: auto;
+    }
+
+    .toolbar-hint {
+      width: 100%;
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Poster Sheet */
+    .poster {
+      width: 148mm;
+      height: 210mm;
+      background: var(--cream);
+      border-radius: 12px;
+      box-shadow: 0 18px 46px rgba(35, 26, 22, 0.2);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      position: relative;
+      border: 6px solid var(--primary);
+    }
+
+    .poster.size-a4 {
+      width: 210mm;
+      height: 297mm;
+    }
+
+    .poster-header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #fffaf3;
+      padding: 8mm 8mm 7mm;
+    }
+
+    .poster.size-a4 .poster-header {
+      padding: 12mm 12mm 10mm;
+    }
+
+    .poster-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 3mm;
+      margin-bottom: 2.5mm;
+    }
+
+    .poster-mark {
+      width: 10mm;
+      height: 10mm;
+      border-radius: 2.5mm;
+      background: var(--gold);
+      color: #1f140a;
+      font-weight: 800;
+      font-size: 11pt;
+      display: grid;
+      place-items: center;
+    }
+
+    .poster.size-a4 .poster-mark {
+      width: 13mm;
+      height: 13mm;
+      font-size: 14pt;
+    }
+
+    .poster-brand-name {
+      font-size: 16pt;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .poster.size-a4 .poster-brand-name {
+      font-size: 22pt;
+    }
+
+    .poster-location-tag {
+      font-size: 9pt;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ffe3ae;
+      margin: 0;
+    }
+
+    .poster.size-a4 .poster-location-tag {
+      font-size: 11.5pt;
+    }
+
+    .poster-body {
+      padding: 6mm 9mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4mm;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .poster.size-a4 .poster-body {
+      padding: 10mm 16mm;
+      gap: 6.5mm;
+    }
+
+    .stars {
+      font-size: 22pt;
+      letter-spacing: 2px;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .poster.size-a4 .stars {
+      font-size: 32pt;
+      letter-spacing: 4px;
+    }
+
+    .poster-body h1 {
+      margin: 0;
+      font-size: 20pt;
+      line-height: 1.16;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .poster.size-a4 .poster-body h1 {
+      font-size: 30pt;
+    }
+
+    .poster-sub {
+      margin: 0;
+      font-size: 11.5pt;
+      font-weight: 700;
+      color: var(--primary);
+      max-width: 90%;
+    }
+
+    .poster.size-a4 .poster-sub {
+      font-size: 16pt;
+    }
+
+    .poster-tamil {
+      margin: 0;
+      font-family: var(--font-tamil);
+      font-size: 10.5pt;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--text);
+      background: #fdf1da;
+      border: 1px solid #e6c68b;
+      padding: 2.5mm 4.5mm;
+      border-radius: 3mm;
+      max-width: 94%;
+    }
+
+    .poster.size-a4 .poster-tamil {
+      font-size: 14pt;
+      padding: 4mm 7mm;
+    }
+
+    /* QR Box */
+    .qr-frame {
+      width: 66mm;
+      height: 66mm;
+      background: #fff;
+      border: 2.5px dashed var(--primary);
+      border-radius: 5mm;
+      padding: 3.5mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(35, 26, 22, 0.08);
+    }
+
+    .poster.size-a4 .qr-frame {
+      width: 96mm;
+      height: 96mm;
+      padding: 5mm;
+      border-radius: 6mm;
+    }
+
+    .qr-frame.has-qr {
+      border-style: solid;
+      border-color: var(--primary);
+    }
+
+    .qr-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .qr-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2mm;
+      padding: 3mm;
+      color: var(--muted);
+      font-size: 8.5pt;
+      line-height: 1.35;
+    }
+
+    .poster.size-a4 .qr-placeholder {
+      font-size: 11.5pt;
+      gap: 3.5mm;
+    }
+
+    .qr-placeholder strong {
+      color: var(--primary);
+      font-size: 10pt;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .poster.size-a4 .qr-placeholder strong {
+      font-size: 13pt;
+    }
+
+    .qr-placeholder code {
+      font-size: 7pt;
+      background: var(--cream);
+      padding: 1mm 2mm;
+      border-radius: 1.5mm;
+      word-break: break-all;
+      color: var(--text);
+    }
+
+    .scan-caption {
+      margin: 0;
+      font-size: 9pt;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .poster.size-a4 .scan-caption {
+      font-size: 12pt;
+    }
+
+    .poster-footer {
+      background: #221712;
+      color: #f3e8dc;
+      padding: 5.5mm 7mm;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2mm;
+    }
+
+    .poster.size-a4 .poster-footer {
+      padding: 8mm 12mm;
+      gap: 2mm;
+    }
+
+    .footer-thanks {
+      margin: 0;
+      font-size: 10.5pt;
+      font-weight: 800;
+      color: #ffd58c;
+    }
+
+    .poster.size-a4 .footer-thanks {
+      font-size: 14.5pt;
+    }
+
+    .footer-meta {
+      margin: 0;
+      font-size: 8.5pt;
+      color: rgba(243, 232, 220, 0.9);
+    }
+
+    .poster.size-a4 .footer-meta {
+      font-size: 11pt;
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+        margin: 0;
+        display: block;
+      }
+
+      .toolbar {
+        display: none !important;
+      }
+
+      .poster,
+      .poster.size-a4 {
+        box-shadow: none;
+        border-radius: 0;
+        margin: 0;
+        page-break-after: avoid;
+        break-after: avoid;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .poster-header,
+      .poster-footer,
+      .poster-tamil,
+      .poster-mark,
+      .stars {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Screen-only controls (automatically hidden when printing) -->
+  <div class="toolbar" role="region" aria-label="Poster print settings">
+    <div class="toolbar-row">
+      <label for="review-url-input">Google Review Link:</label>
+      <input
+        id="review-url-input"
+        type="url"
+        placeholder="Paste your Google Review link (https://g.page/r/...)"
+        aria-label="Google Review link"
+      >
+      <button type="button" class="action-btn" id="generate-qr-btn">Generate QR</button>
+    </div>
+    <div class="toolbar-row">
+      <label>Paper Size:</label>
+      <button type="button" class="size-btn active" data-size="a5">A5 (Counter Stand)</button>
+      <button type="button" class="size-btn" data-size="a4">A4 (Wall Poster)</button>
+      <button type="button" class="action-btn primary" id="print-btn">Print Poster</button>
+    </div>
+    <p class="toolbar-hint" id="toolbar-hint">
+      Default placeholder is <code>[PASTE_GOOGLE_REVIEW_LINK]</code>. Paste your live link above to generate a scannable QR code before printing, or replace <code>REVIEW_LINK</code> inside <code>review-poster.html</code>. Turn off browser "Headers and footers" in the print dialog for the cleanest result.
+    </p>
+  </div>
+
+  <!-- Printable Poster Sheet -->
+  <main class="poster" id="poster">
+    <header class="poster-header">
+      <div class="poster-brand">
+        <span class="poster-mark" aria-hidden="true">SR</span>
+        <span class="poster-brand-name">SR Restaurant</span>
+      </div>
+      <p class="poster-location-tag">SH128, Banavaram · Tamil Nadu 632505</p>
+    </header>
+
+    <section class="poster-body">
+      <div class="stars" aria-label="5 stars">★★★★★</div>
+
+      <h1>Enjoyed your meal at SR Restaurant?</h1>
+
+      <p class="poster-sub">Scan to leave us a quick 5-star review on Google!</p>
+
+      <p class="poster-tamil" lang="ta">
+        எங்கள் உணவு பிடித்திருந்ததா?<br>
+        கூகுளில் 5-நட்சத்திர மதிப்பைப் பகிருங்கள்!
+      </p>
+
+      <div class="qr-frame" id="qr-frame" aria-label="Google review QR code">
+        <div class="qr-placeholder" id="qr-placeholder">
+          <strong>QR Code Here</strong>
+          <span>Scan with phone camera to open Google Reviews</span>
+          <code>[PASTE_GOOGLE_REVIEW_LINK]</code>
+        </div>
+        <img class="qr-img" id="qr-img" alt="Scan to review SR Restaurant Banavaram on Google" hidden>
+      </div>
+
+      <p class="scan-caption">Open Camera · Scan · Tap 5 Stars</p>
+    </section>
+
+    <footer class="poster-footer">
+      <p class="footer-thanks">Thank you for visiting! Every review helps our family business.</p>
+      <p class="footer-meta">Call / WhatsApp: <strong>+91 97863 27877</strong> · wa.me/919786327877 · Plus Code: <strong>2F9J+7QC</strong></p>
+      <p class="footer-meta">Open Daily: 10:00 AM – 10:00 PM · Sunday Special: Farm-Fresh Country Chicken (Naatu Kozhi)</p>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      // TODO: Replace [PASTE_GOOGLE_REVIEW_LINK] with your Google Business Profile review link
+      const DEFAULT_REVIEW_LINK = "[PASTE_GOOGLE_REVIEW_LINK]";
+
+      const poster = document.getElementById("poster");
+      const pageSizeStyle = document.getElementById("page-size-style");
+      const sizeButtons = Array.from(document.querySelectorAll(".size-btn[data-size]"));
+      const urlInput = document.getElementById("review-url-input");
+      const generateBtn = document.getElementById("generate-qr-btn");
+      const printBtn = document.getElementById("print-btn");
+      const qrFrame = document.getElementById("qr-frame");
+      const qrPlaceholder = document.getElementById("qr-placeholder");
+      const qrImg = document.getElementById("qr-img");
+      const hint = document.getElementById("toolbar-hint");
+
+      function setPageSize(size) {
+        const isA4 = size === "a4";
+        poster.classList.toggle("size-a4", isA4);
+        pageSizeStyle.textContent = `@page { size: ${isA4 ? "A4" : "A5"} portrait; margin: 0; }`;
+        sizeButtons.forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-size") === size);
+        });
+      }
+
+      function renderQR(url) {
+        const trimmed = (url || "").trim();
+        const isRealUrl = /^https?:\/\//i.test(trimmed);
+
+        if (!isRealUrl) {
+          qrFrame.classList.remove("has-qr");
+          qrImg.hidden = true;
+          qrImg.removeAttribute("src");
+          qrPlaceholder.hidden = false;
+          return;
+        }
+
+        const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=500x500&margin=12&data=${encodeURIComponent(trimmed)}`;
+        qrImg.onload = () => {
+          qrPlaceholder.hidden = true;
+          qrImg.hidden = false;
+          qrFrame.classList.add("has-qr");
+          hint.textContent = "QR code ready! Check your phone camera scans it before printing.";
+        };
+        qrImg.onerror = () => {
+          qrFrame.classList.remove("has-qr");
+          qrImg.hidden = true;
+          qrPlaceholder.hidden = false;
+          hint.textContent = "Could not load QR generator (check internet connection) or paste your own QR image.";
+        };
+        qrImg.src = qrApiUrl;
+      }
+
+      sizeButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          setPageSize(btn.getAttribute("data-size") || "a5");
+        });
+      });
+
+      generateBtn.addEventListener("click", () => renderQR(urlInput.value));
+      urlInput.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          renderQR(urlInput.value);
+        }
+      });
+
+      printBtn.addEventListener("click", () => window.print());
+
+      if (/^https?:\/\//i.test(DEFAULT_REVIEW_LINK)) {
+        urlInput.value = DEFAULT_REVIEW_LINK;
+        renderQR(DEFAULT_REVIEW_LINK);
+      }
+    })();
+  </script>
+</body>
+</html>
